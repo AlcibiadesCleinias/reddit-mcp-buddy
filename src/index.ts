@@ -4,6 +4,7 @@
  */
 
 import { startStdioServer, startHttpServer } from './mcp-server.js';
+import { setupProxyFromEnv } from './core/proxy.js';
 
 // Parse boolean environment variables (handles various truthy formats)
 function parseEnvBoolean(envValue: string | undefined, defaultValue: boolean = false): boolean {
@@ -51,6 +52,7 @@ process.on('uncaughtException', (error) => {
 // Start the appropriate server
 async function main() {
   try {
+    setupProxyFromEnv();
     if (isHttpMode) {
       await startHttpServer(port);
     } else {
